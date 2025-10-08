@@ -5,11 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
+.searchPanel{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 50px
+}
+.searchBox{
+    margin-right: 30px ;
+    width: 500px;
+    outline: none;
+    border: 1px solid #888;
+    border-radius: 10px ;
+    height: 25px;
+    padding-left: 10px;
+}
+.btn{
+    background-color: aqua;
+    border: none;
+    border-radius: 20px;
+    padding:5px 20px;
+    color: white;
+}
+.btn:focus{
+    transform: scale(0.9);
+    box-shadow: 0 4px 8px   0 #888;
+}
 
+.List{
+    display: flex;
+    justify-content: center;
+    font: bold;
+    font-size: 70px
+}
     </style>
 </head>
 <body>
-   <h1>Hello People Search here</h1>
+<form>
+    <div class="searchPanel">
+    <input  class="searchBox" type="text" placeholder="Search " >
+    <button class="btn" type="submit" id="btn" onclick="">Search</button>
+        </div>
+        <div class="List"> List of Products</div>
+    </form>
 </body>
 <script>
 
