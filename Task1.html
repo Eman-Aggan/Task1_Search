@@ -38,18 +38,220 @@
     font: bold;
     font-size: 70px
 }
+.product-list-Container{
+    height: 650px;
+    overflow-y:scroll;
+    
+
+
+
+    margin-top: 80px;
+    padding-top: 50px;
+    border: 1px solid #EEEEEE;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px 0 #dddddd ;
+    text-align: center;
+    background-color: white;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 500px;
+    padding: 10px;
+}
+
+.product-item {
+
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: white;
+    padding: 10px;
+    list-style: none;
+     border: 1px  solid #dddddd;
+     
+  border-radius: 8px;
+
+
+}
+
+ .product-item li{
+        margin: 20px 0;
+       
+        height: 50px;
+        display: flex;
+        justify-content: space-around;
+        align-items:center;
+        
+
+
+
+  
+}
+
+/* .active{ */
+    /* border: 1px solid  green; */
+    /* border-radius: 8px; */
+/*   */
+/* } */
     </style>
 </head>
 <body>
 <form>
     <div class="searchPanel">
-    <input  class="searchBox" type="text" placeholder="Search " >
+    <input  class="searchBox" type="text" id="searchInput" placeholder="Search " >
     <button class="btn" type="submit" id="btn" onclick="">Search</button>
         </div>
+        </form>
         <div class="List"> List of Products</div>
-    </form>
+        <div class="product-list-Container" id="product-list-Container">   
+
+        </div>
+
+  
 </body>
 <script>
+    // let myProducts = ["Product1","Product2","Product3","Product4","Product5","Product6","Product7","Product8","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1","Product1"]
+let products = [
+    { id: 1, name: 'Laptop', price: 1200  },
+    { id: 5, name: 'Mouse', price: 25     },
+    { id: 3, name: 'Keyboard', price: 75 },
+    { id: 7, name: 'Monitor', price: 300 },
+    { id: 2, name: 'Webcam', price: 50   },
+    { id: 9, name: 'Desk', price: 1200   },
+    { id: 4, name: 'Chair', price: 25    },
+    { id: 10, name: 'Apples', price: 75   },
+    { id: 6, name: 'Bananas', price: 300 },
+    { id: 8, name: 'kiwi', price: 50     },
+    // { id: 16, name: 'Laptop', price: 1200  },
+    // { id: 58, name: 'Mouse', price: 25     },
+    // { id: 120, name: 'Keyboard', price: 75 },
+    // { id: 15, name: 'Monitor', price: 300 },
+    // { id: 20, name: 'Webcam', price: 50   },
+    // { id: 21, name: 'Desk', price: 1200   },
+    // { id: 25, name: 'Chair', price: 25    },
+    // { id: 30, name: 'Apples', price: 75   },
+    // { id: 65, name: 'Bananas', price: 300 },
+    // { id: 70, name: 'kiwi', price: 50     },
+    // { id: 1, name: 'Laptop', price: 1200  },
+    // { id: 5, name: 'Mouse', price: 25     },
+    // { id: 10, name: 'Keyboard', price: 75 },
+    // { id: 15, name: 'Monitor', price: 300 },
+    // { id: 20, name: 'Webcam', price: 50   },
+    // { id: 21, name: 'Desk', price: 1200   },
+    // { id: 25, name: 'Chair', price: 25    },
+    // { id: 30, name: 'Apples', price: 75   },
+    // { id: 65, name: 'Bananas', price: 300 },
+    // { id: 70, name: 'kiwi', price: 50     },
+    // { id: 1, name: 'Laptop', price: 1200  },
+    // { id: 5, name: 'Mouse', price: 25     },
+    // { id: 10, name: 'Keyboard', price: 75 },
+    // { id: 15, name: 'Monitor', price: 300 },
+    // { id: 20, name: 'Webcam', price: 50   },
+    // { id: 21, name: 'Desk', price: 1200   },
+    // { id: 25, name: 'Chair', price: 25    },
+    // { id: 30, name: 'Apples', price: 75   },
+    // { id: 65, name: 'Bananas', price: 300 },
+    // { id: 70, name: 'kiwi', price: 50     },
+];
 
+//  let ()=>{} e.preventdefault or e.eventListener 
+const searchInput = document.getElementById("searchInput");
+const productContainer =  document.getElementById("product-list-Container");
+
+products.forEach(product => {
+    const productItem = document.createElement('div')
+    productItem.classList.add("product-item")
+    productItem.innerHTML = `
+    
+    <li>
+    <h1>${product.name}</h1>
+    <p>${product.price}</p>
+    </li>`;
+    
+    productContainer.appendChild(productItem)
+    
+    
+
+
+});
+
+
+
+function LinearSearch(products , key){
+    let count = 0;
+    // for (const [index , e ] of products.entries() ){
+        //   count++;
+      for(let i = 0 ;i<products.length;i++)  {
+        const e = products[i];
+        if((e.name).toLowerCase() === key.toLowerCase()){
+
+                    console.log(`found & took  ${i+1} steps id ${e.id}`)
+        break;
+    
+}
+    else{
+        console.log("Not Found")
+    }
+  
+}
+
+
+}
+
+LinearSearch(products ,"webcam");
+
+let sortedList = products.sort((a,b)=>a.name.toLocaleLowerCase().localeCompare( b.name.toLocaleLowerCase()));
+console.log(sortedList);
+
+function BinarySearch(sortedList,searchKey) {
+    let low= 0 ;
+    let high = sortedList.length-1;
+    console.log(`firt low:${low}`)
+    console.log(`firt high:${high}`)
+    
+
+        while(low <= high ){
+
+            let count = 0;
+            count++
+            let mid = Math.floor((low+high)/2);
+            console.log(`first middle ${mid}`)
+let flag = false;
+            if(searchKey.toLowerCase() === sortedList[mid].name.toLowerCase()){
+            //    if(flag){
+            //     count++
+            //    }
+                console.log(`found and took ${count} steps `) 
+                break;
+}  
+
+            if(searchKey.toLowerCase().localeCompare (sortedList[mid].name.toLowerCase())<0){
+                high = mid-1;
+                console.log(`2nd if low: ${low}`)
+                console.log(`2nd if mid: ${mid}`)
+                console.log(`2nd if high: ${high}`)
+                
+            }
+            else if (searchKey.toLowerCase().localeCompare( sortedList[mid].name.toLowerCase()>0)){
+                low = mid+1;
+                console.log(`3rd if high:${high}`)
+            
+            }
+            
+            
+            //   else{
+            //     low =mid+1
+            //      console.log("not found")
+            //   }
+            }
+if(high < low){
+        console.log("not found")
+    }
+return -1;
+
+
+    
+}
+
+BinarySearch(sortedList,"kiwi") 
 </script>
 </html>
